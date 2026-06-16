@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System;
+using System.Diagnostics;
 
 namespace testHarmony.HarmonyPatches
 {
@@ -6,8 +7,8 @@ namespace testHarmony.HarmonyPatches
     {
         internal static void PrintCallStack()
         {
-            System.Console.WriteLine(new string('-', 77));
-            //System.Console.WriteLine(Environment.StackTrace);
+            Console.WriteLine(new string('-', 77));
+            //Console.WriteLine(Environment.StackTrace);
             var st = new StackTrace(1, true);
             var frames = st.GetFrames();
             foreach (var frame in frames)
@@ -16,7 +17,7 @@ namespace testHarmony.HarmonyPatches
                 string className = frame.GetMethod().DeclaringType?.FullName;
                 string fileName = frame.GetFileName();
                 int lineNumber = frame.GetFileLineNumber();
-                System.Console.WriteLine($"Method: {methodName}, Class: {className}, File: {fileName}, Line: {lineNumber}");
+                Console.WriteLine($"Method: {methodName}, Class: {className}, File: {fileName}, Line: {lineNumber}");
             }
         }
     }
